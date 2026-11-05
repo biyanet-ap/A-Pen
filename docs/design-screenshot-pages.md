@@ -443,6 +443,24 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 
 **확인**: 클라우드에서 같은 좌표로 다시 그린 그림이 시안 B와 평균 0.6/255 차이로 일치. PC에서 만든 미리보기 PNG도 시안과 같은 모양. 다시 빌드한 `A-Pen.exe`, `A-Pen-Setup.exe`에 들어간 아이콘 7개가 새 `HighPen.ico`와 바이트 단위로 같음. 탐색기가 한동안 예전 아이콘을 보여 주는 것은 Windows 아이콘 캐시 때문(`ie4uinit.exe -show`로 새로 고침).
 
+### 2.6.10 Microsoft Store(MSIX) 배포 준비 (2026-11-05)
+
+**문제**: 스마트 앱 컨트롤이 켜진 PC에서는 서명 없는 A-Pen.exe·A-Pen-Setup.exe가 "OK" 버튼만 있는 창과 함께 막힘. Microsoft FAQ: 개별 앱 예외는 없고, 끄거나 서명해야 함.
+
+**결정**: 인증서를 사지 않고 Microsoft Store에 MSIX로 올림. Store가 심사 후 Microsoft 인증서로 다시 서명함(Microsoft Learn "Code signing options", 2026-08-29). 개인 개발자 계정 무료(2025-09). 원작 HighPen도 같은 방식으로 Store에 게시됨(9PDG1QN5QSL3).
+
+**앱 코드 영향**: 없음. 레지스트리를 쓰지 않고, 설정은 `%APPDATA%\A-Pen`(패키지 안에서는 Windows가 앱 전용 위치로 옮겨 저장), 캡처는 바탕화면(옮겨지지 않음), 단일 실행 Mutex·전역 단축키·확대 API는 runFullTrust에서 그대로 동작.
+
+| 파일 | 바꾼 것 |
+|---|---|
+| `packaging/AppxManifest.xml` | 표시 이름 `A-Pen`, 실행 파일 `A-Pen.exe`, Application Id `APen`(문서에 허용 문자가 없어 영문자만). Identity Name·Publisher·PublisherDisplayName은 Partner Center에서 `A-Pen`을 예약해야 나오므로 `PartnerCenter.*` 자리 표시로 둠 |
+| `packaging/build-msix.ps1` | `dist\A-Pen.exe`를 묶어 `dist\A-Pen.msix`를 만듦. 임시 폴더 이름(`HighPen-msix`)은 내부 이름이라 그대로 |
+| `packaging/STORE.md` | A-Pen·`biyanet-ap/A-Pen` 기준 제출 안내, 개인 개발자 계정, 스크린샷 조건(PNG, 1366×768 이상), runFullTrust 사유, 3개 언어 설명 |
+
+**확인되지 않은 것**: Store판이 스마트 앱 컨트롤을 통과하는지는 Microsoft 문서에 명시가 없음(Store 문서는 SmartScreen 경고가 없다는 것만 적음). Store판 설치 후 확인. Store판의 실제 설정 파일 위치도 설치 후 확인해 README·PRIVACY에 반영.
+
+**남은 순서**: ① 사용자: 개발자 계정·이름 예약 → ② Partner Center 값 3개 반영 → ③ 사용자: `build-msix.ps1` 실행·제출 → ④ 게시 후 스마트 앱 컨트롤 켠 PC에서 설치·실행 확인 → ⑤ README에 Store 설치 링크 추가.
+
 ### 2.7 이번 범위에서 하지 않는 것 (필요하면 따로 제안)
 
 - 페이지 순서 바꾸기 — 요청 범위 밖
@@ -534,3 +552,4 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 | 2026-10-28 | 실행 파일은 저장소에 넣지 않고 릴리스에만 올리기로 결정. `dist/`의 예전 HighPen exe 2개 삭제 커밋. 릴리스 v1.0.0 문구와 SHA-256 준비 |
 | 2026-10-28 | 기록 정리: 지금 파일 그대로 커밋 1개짜리 `main`을 새로 만들고 GitHub에 강제 push(사용자가 실행). 이전 기록은 PC의 `backup/full-history`에 보관. 원작 저작권 표기는 `LICENSE`·README에 유지 |
 | 2026-10-28 | 결정 변경: 실행 파일을 저장소 `dist/`에도 커밋(사용자 요청). 05:54 빌드(새 아이콘 포함), SHA-256 A-Pen-Setup.exe `a39a28e6…`, A-Pen.exe `b87c3da8…` |
+| 2026-11-05 | Store(MSIX) 배포 준비(2.6.10): 매니페스트·빌드 스크립트·STORE.md를 A-Pen 기준으로. Partner Center 값 3개는 자리 표시 |

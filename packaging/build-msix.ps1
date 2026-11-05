@@ -1,4 +1,4 @@
-# Builds dist\HighPen.msix for the Microsoft Store (the Store signs it; no certificate needed here).
+# Builds dist\A-Pen.msix for the Microsoft Store (the Store signs it; no certificate needed here).
 #   .\packaging\build-msix.ps1                       uses makeappx.exe from the newest installed Windows SDK
 #   .\packaging\build-msix.ps1 -MakeAppx <path>      or an explicit makeappx.exe (e.g. from the
 #                                                    Microsoft.Windows.SDK.BuildTools NuGet package)
@@ -6,7 +6,7 @@ param([string]$MakeAppx)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $dist = Join-Path $root 'dist'
-$msix = Join-Path $dist 'HighPen.msix'
+$msix = Join-Path $dist 'A-Pen.msix'
 
 if (-not $MakeAppx) {
     $MakeAppx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
@@ -22,11 +22,11 @@ $version = $m.Matches[0].Groups[1].Value + '.0'
 & (Join-Path $root 'build.ps1') -Target app
 if ($LASTEXITCODE) { exit 1 }
 
-# package layout: HighPen.exe, AppxManifest.xml, Assets\
+# package layout: A-Pen.exe, AppxManifest.xml, Assets\
 $stage = Join-Path ([IO.Path]::GetTempPath()) 'HighPen-msix'
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $stage | Out-Null
-Copy-Item (Join-Path $dist 'HighPen.exe') $stage
+Copy-Item (Join-Path $dist 'A-Pen.exe') $stage
 Copy-Item -Recurse (Join-Path $PSScriptRoot 'Assets') $stage
 (Get-Content -Raw (Join-Path $PSScriptRoot 'AppxManifest.xml')).Replace('$Version$', $version) |
     Set-Content -Encoding UTF8 (Join-Path $stage 'AppxManifest.xml')
