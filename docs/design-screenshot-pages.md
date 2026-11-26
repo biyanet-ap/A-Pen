@@ -459,6 +459,8 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 
 **확인되지 않은 것**: Store판이 스마트 앱 컨트롤을 통과하는지는 Microsoft 문서에 명시가 없음(Store 문서는 SmartScreen 경고가 없다는 것만 적음). Store판 설치 후 확인. Store판의 실제 설정 파일 위치도 설치 후 확인해 README·PRIVACY에 반영.
 
+**계정 종류 (2026-11-26 결정)**: **개인 개발자 계정**(Andy 개인 프로젝트로 게시). 개인 계정은 회사 계정으로 바꿀 수 없어, 나중에 법인 명의로 내려면 회사 계정을 새로 만들어야 함. 등록은 storedeveloper.microsoft.com → Get started for free → Individual developer에서 시작해야 무료 절차로 진행됨.
+
 **남은 순서**: ① 사용자: 개발자 계정·이름 예약 → ② Partner Center 값 3개 반영 → ③ 사용자: `build-msix.ps1` 실행·제출 → ④ 게시 후 스마트 앱 컨트롤 켠 PC에서 설치·실행 확인 → ⑤ README에 Store 설치 링크 추가.
 
 ### 2.7 이번 범위에서 하지 않는 것 (필요하면 따로 제안)
@@ -553,3 +555,4 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 | 2026-10-28 | 기록 정리: 지금 파일 그대로 커밋 1개짜리 `main`을 새로 만들고 GitHub에 강제 push(사용자가 실행). 이전 기록은 PC의 `backup/full-history`에 보관. 원작 저작권 표기는 `LICENSE`·README에 유지 |
 | 2026-10-28 | 결정 변경: 실행 파일을 저장소 `dist/`에도 커밋(사용자 요청). 05:54 빌드(새 아이콘 포함), SHA-256 A-Pen-Setup.exe `a39a28e6…`, A-Pen.exe `b87c3da8…` |
 | 2026-11-05 | Store(MSIX) 배포 준비(2.6.10): 매니페스트·빌드 스크립트·STORE.md를 A-Pen 기준으로. Partner Center 값 3개는 자리 표시 |
+| 2026-11-26 | Store 계정 종류를 개인 개발자 계정으로 결정(회사 계정으로 전환 불가) |
