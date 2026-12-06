@@ -48,7 +48,22 @@ Store에는 MSIX 패키지(`dist\A-Pen.msix`)를 올립니다. 패키지 서명�
 
 ### 제한된 기능(runFullTrust) 사용 사유
 
-> A-Pen is a classic Win32 (WPF) desktop app for on-screen annotation during online lectures and classes. It needs full trust to register global hotkeys, to draw a topmost transparent overlay across the whole screen and multiple monitors, to use the Windows Magnification API for zoom, and to save screen captures to the user's Desktop when the user clicks Capture. It does not access the network or collect any data.
+**제출 옵션 → 제한된 기능**에 넣습니다.
+
+```text
+A-Pen is a classic Win32 desktop app (WPF on .NET Framework 4.8) for writing on the screen during online lectures and classes. It is packaged as a full-trust desktop app (EntryPoint Windows.FullTrustApplication), so runFullTrust is required for the app to run at all. It uses these desktop APIs:
+- RegisterHotKey for global keyboard shortcuts (pen, eraser, board, undo) that work while another window such as a presentation has focus.
+- Topmost, transparent layered windows that cover the whole screen on the monitor the user picks, so the user can write over any app.
+- The Windows Magnification API to zoom the screen around the pointer.
+- Screen capture (BitBlt) to save what the screen shows as a PNG on the user's Desktop, only when the user clicks Capture.
+A-Pen stores only its own settings under the user's AppData folder. It does not access the network, does not collect or send any data, does not need administrator rights, and installs no services or drivers.
+```
+
+### 인증 참고 사항 (선택, 추가 테스트 정보)
+
+```text
+A-Pen starts with a small toolbar at the top left of the screen (English UI by default). Click Pen and draw anywhere; click Board to cover the screen with a board (Green, White, Black, Off); click Capture to save a PNG to the Desktop. No account or sign-in is needed.
+```
 
 ## 4. Store 목록 (언어별)
 
