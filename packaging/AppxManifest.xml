@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MSIX manifest for the Microsoft Store. packaging\build-msix.ps1 fills in Version from AppVersion in src\HighPen.cs.
-     Identity Name / Publisher and PublisherDisplayName must match Partner Center > Product identity.
-     The three PartnerCenter.* values below are placeholders until A-Pen is reserved in Partner Center. -->
+     Identity Name / Publisher and PublisherDisplayName must match Partner Center > Product identity. -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
-  <Identity Name="PartnerCenter.IdentityName" Publisher="CN=PartnerCenterPublisherId" Version="$Version$" ProcessorArchitecture="neutral" />
+  <Identity Name="antexlab.A-Pen" Publisher="CN=4B66B799-2EFC-4079-BAB1-C4EDE5765036" Version="$Version$" ProcessorArchitecture="neutral" />
 
   <Properties>
     <DisplayName>A-Pen</DisplayName>
-    <PublisherDisplayName>PartnerCenter PublisherDisplayName</PublisherDisplayName>
+    <PublisherDisplayName>antexlab</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 

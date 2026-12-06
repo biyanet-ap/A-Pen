@@ -10,7 +10,17 @@ Store에는 MSIX 패키지(`dist\A-Pen.msix`)를 올립니다. 패키지 서명�
    - `Package/Identity/Name`
    - `Package/Identity/Publisher` (`CN=...`)
    - `Package/Properties/PublisherDisplayName`
-4. 세 값을 `packaging\AppxManifest.xml`의 `Identity Name`, `Identity Publisher`, `PublisherDisplayName`에 넣습니다. 지금 들어 있는 `PartnerCenter.*` 값은 자리 표시이고, 실제 값과 다르면 업로드할 때 거부됩니다.
+4. 세 값을 `packaging\AppxManifest.xml`의 `Identity Name`, `Identity Publisher`, `PublisherDisplayName`에 넣습니다. 실제 값과 다르면 업로드할 때 거부됩니다.
+
+   A-Pen의 값 (2026-12-06 반영)
+
+   | 항목 | 값 |
+   | --- | --- |
+   | Package/Identity/Name | `antexlab.A-Pen` |
+   | Package/Identity/Publisher | `CN=4B66B799-2EFC-4079-BAB1-C4EDE5765036` |
+   | Package/Properties/PublisherDisplayName | `antexlab` |
+   | Package Family Name | `antexlab.A-Pen_2csvwpj0q1sx0` |
+   | Store ID / 링크 | `9N3WVB1S3V55` / https://apps.microsoft.com/detail/9N3WVB1S3V55 |
 
 ## 2. 패키지 빌드
 
