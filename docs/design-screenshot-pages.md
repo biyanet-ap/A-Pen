@@ -463,7 +463,7 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 
 **Partner Center 값 (2026-12-06)**: Name `antexlab.A-Pen`, Publisher `CN=4B66B799-2EFC-4079-BAB1-C4EDE5765036`, PublisherDisplayName `antexlab`(Store에 게시자로 표시), PFN `antexlab.A-Pen_2csvwpj0q1sx0`, Store ID `9N3WVB1S3V55`. 매니페스트에 반영해 자리 표시를 없앰. Store 스크린샷 PNG 2장(`packaging/StoreListing/screenshot-1.png`, `screenshot-2.png`, 1456×819)은 README의 `hero.jpg`, `board.jpg`를 변환한 것.
 
-**남은 순서**: ① 사용자: 개발자 계정·이름 예약 → ② Partner Center 값 3개 반영 → ③ 사용자: `build-msix.ps1` 실행·제출 → ④ 게시 후 스마트 앱 컨트롤 켠 PC에서 설치·실행 확인 → ⑤ README에 Store 설치 링크 추가.
+**진행 상황**: ① 개발자 계정·이름 예약 ✓ → ② Partner Center 값 3개 반영 ✓ → ③ `build-msix.ps1` 실행·패키지 업로드·Store 목록(영·한·일) 작성·**인증 제출 ✓ (2026-12-06)** → ④ 인증 통과·게시 후 스마트 앱 컨트롤 켠 PC에서 설치·실행 확인(설치 프로그램판은 먼저 제거) → ⑤ Store판 설정 파일의 실제 위치 확인해 README·PRIVACY 반영 → ⑥ README(3개 언어)에 Store 설치 링크 `https://apps.microsoft.com/detail/9N3WVB1S3V55` 추가.
 
 ### 2.7 이번 범위에서 하지 않는 것 (필요하면 따로 제안)
 
@@ -559,3 +559,4 @@ static readonly int[] NextBoard = { 3, 2, 0, 1 }; // [0]끄기→3녹, [1]흰→
 | 2026-11-05 | Store(MSIX) 배포 준비(2.6.10): 매니페스트·빌드 스크립트·STORE.md를 A-Pen 기준으로. Partner Center 값 3개는 자리 표시 |
 | 2026-11-26 | Store 계정 종류를 개인 개발자 계정으로 결정(회사 계정으로 전환 불가) |
 | 2026-12-06 | Partner Center에서 A-Pen 예약 완료(Store ID 9N3WVB1S3V55). 패키지 신원 값 3개를 매니페스트에 반영, Store용 스크린샷 PNG 2장 추가 |
+| 2026-12-06 | 제출 1을 인증에 제출(사용자). Store 목록·runFullTrust 사유·인증 참고 문장은 `packaging/STORE.md`에 기록 |
